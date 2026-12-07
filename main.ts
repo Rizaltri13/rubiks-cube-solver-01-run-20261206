@@ -427,7 +427,14 @@ function buildPrunTables(): void {
 /* ================= search ================= */
 
 // Tuning constants (node counts, never wall clock, so runs are identical).
-const NODE_BUDGET = 300000000; // shared by the whole set
+// NODE_BUDGET 225M: the smallest cut that keeps the full practice score.
+// Measured 2026-12-07: every cube's last best-solution improvement lands
+// within 19.7M nodes of its own solve (max: i004, d1=13); 200M still
+// scores 667,388 and 175M drops to 663,744 (i004 loses its 20). 225M
+// gives each cube a 22.5M share (~14% over the worst observed need) and
+// runs ~13-14 s locally, so even a 4x slower sandbox stays under the
+// 60 s wall. 300M was cut because at ~5M nodes/s it hits the wall.
+const NODE_BUDGET = 225000000; // shared by the whole set
 const STOP_AT = 18; // stop a cube's search once it reaches this length
 const MAX_TOTAL = 22; // never look for a solution longer than this
 const MAX_D1 = 13; // deepest phase-1 depth explored

@@ -36,7 +36,7 @@ third-party solver code, no dependencies, no network.
   across the whole set — a G1 state's best completion does not depend on
   which cube it came from. The search keeps the best solution and stops
   after the phase-1 depth at which it reached 18 moves, or when its node
-  budget is spent. A 300,000,000-node budget is shared by the set's cubes;
+  budget is spent. A 225,000,000-node budget is shared by the set's cubes;
   a cube that finishes early leaves its share to the cubes that follow.
   The budget is a node count, never wall clock, so two runs produce
   byte-identical output.
